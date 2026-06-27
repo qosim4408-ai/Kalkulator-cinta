@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Tebak Jodoh Hakiki</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #1a001a, #4a004a, #1a001a);
+            color: #fff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+        }
+        .slide {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 105, 180, 0.3);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            display: none;
+            animation: fadeIn 0.8s ease-in-out forwards;
+        }
+        .slide.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        h1 {
+            font-size: 28px;
+            color: #ff69b4;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+        }
+        p.subtitle {
+            font-size: 14px;
+            color: #ddd;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            color: #ffb6c1;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        input[type="text"], input[type="password"] {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 105, 180, 0.5);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+        }
+        input[type="text"]:focus, input[type="password"]:focus {
+            border-color: #ff69b4;
+            box-shadow: 0 0 10px rgba(255, 105, 180, 0.5);
+            background: rgba(255, 255, 255, 0.15);
+        }
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            border: none;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(255, 20, 147, 0.4);
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            box-shadow: 0 5px 20px rgba(255, 20, 147, 0.6);
+            transform: translateY(-2px);
+        }
+        .heart-icon {
+            font-size: 50px;
+            color: #ff1493;
+            margin-bottom: 20px;
+            animation: pulse 1.5s infinite;
+        }
+        .broken-heart-icon {
+            font-size: 50px;
+            color: #a9a9a9;
+            margin-bottom: 20px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); text-shadow: 0 0 10px rgba(255, 20, 147, 0.5); }
+            50% { transform: scale(1.1); text-shadow: 0 0 20px rgba(255, 20, 147, 0.8); }
+            100% { transform: scale(1); text-shadow: 0 0 10px rgba(255, 20, 147, 0.5); }
+        }
+        .result-box {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 5px solid #ff1493;
+            text-align: left;
+        }
+        .result-item {
+            margin-bottom: 10px;
+        }
+        .result-item:last-child {
+            margin-bottom: 0;
+        }
+        .label-res {
+            font-size: 12px;
+            color: #ffb6c1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .val-res {
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+        }
+        .match-pct {
+            font-size: 24px;
+            color: #00ff7f;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+            text-shadow: 0 0 10px rgba(0, 255, 127, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- SLIDE 1: INPUT DATA -->
+    <div id="slideInput" class="slide active">
+        <div class="heart-icon">💖</div>
+        <h1>Aplikasi Tebak Jodoh</h1>
+        <p class="subtitle">Silakan masukkan data Anda untuk menghitung takdir</p>
+        
+        <div class="form-group">
+            <label for="inputNama">Nama Lengkap Anda</label>
+            <input type="text" id="inputNama" placeholder="" autocomplete="off">
+        </div>
+        
+        <div class="form-group">
+            <label for="inputSandi">Sandi Rahasia (4 Digit)</label>
+            <input type="password" id="inputSandi" placeholder="Masukkan 4 digit sandi" maxlength="4">
+        </div>
+        
+        <button class="btn" onclick="prosesTakdir()">Hitung Rumus Jodoh &raquo;</button>
+    </div>
+
+    <!-- SLIDE 2: HASIL JODOH -->
+    <div id="slideHasil" class="slide">
+        <div class="heart-icon">💝</div>
+        <h1>Hasil Rumus Takdir</h1>
+        <p class="subtitle">Algoritma menemukan kecocokan mutlak!</p>
+        
+        <div class="result-box">
+            <div class="result-item">
+                <div class="label-res">Nama Anda</div>
+                <div class="val-res" id="resNamaAnda">-</div>
+            </div>
+            <div class="result-item" style="margin-top: 15px;">
+                <div class="label-res">Nama Jodoh Anda</div>
+                <div class="val-res" id="resNamaJodoh" style="color: #ff69b4; font-size: 22px;">-</div>
+            </div>
+        </div>
+        
+        <div class="match-pct">Kecocokan: 99.9%</div>
+        <p style="font-size: 13px; color: #aaa; margin-top: 15px; font-style: italic;">"Insya Allah Berjodoh Dunia Akhirat"</p>
+    </div>
+
+    <!-- SLIDE 3: ERROR / TIDAK COCOK -->
+    <div id="slideGagal" class="slide">
+        <div class="broken-heart-icon">💔</div>
+        <h1 style="color: #a9a9a9; text-shadow: none;">Tidak Ditemukan</h1>
+        <p class="subtitle">Kombinasi nama atau sandi rahasia tidak cocok</p>
+        
+        <div style="background: rgba(255,0,0,0.1); border: 1px solid rgba(255,0,0,0.3); padding: 15px; border-radius: 10px; font-size: 14px; color: #ff8c00;">
+            Maaf, rumus ramalan tidak dapat menemukan keterikatan takdir dengan data yang Anda masukkan.
+        </div>
+    </div>
+</div>
+
+<script>
+    function prosesTakdir() {
+        var namaInput = document.getElementById("inputNama").value.trim();
+        var sandiInput = document.getElementById("inputSandi").value.trim();
+        
+        if (namaInput === "" || sandiInput === "") {
+            alert("Harap isi Nama dan Sandi terlebih dahulu!");
+            return;
+        }
+        
+        document.getElementById("slideInput").classList.remove("active");
+        var namaUpper = namaInput.toUpperCase();
+        
+        if (sandiInput === "1234") {
+            if (namaUpper === "ISMATUL MAULA") {
+                document.getElementById("resNamaAnda").innerText = "ISMATUL MAULA";
+                document.getElementById("resNamaJodoh").innerText = "Muhammad Nashruddin";
+                document.getElementById("slideHasil").classList.add("active");
+                return;
+            } else if (namaUpper === "MUHAMMAD NASHRUDDIN") {
+                document.getElementById("resNamaAnda").innerText = "Muhammad Nashruddin";
+                document.getElementById("resNamaJodoh").innerText = "ISMATUL MAULA";
+                document.getElementById("slideHasil").classList.add("active");
+                return;
+            }
+        }
+        
+        document.getElementById("slideGagal").classList.add("active");
+    }
+</script>
+
+</body>
+</html>
